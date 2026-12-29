@@ -1,0 +1,662 @@
+/* ==========================================================================
+   Chimedrop — Tactile Studio Instrument Design System
+   Inspired by Braun / Teenage Engineering hardware ergonomics
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --bg-page: #151412;
+  --bg-stage: #11100E;
+  --bg-deck: #1E1C19;
+  --bg-elevated: #272420;
+  --bg-hover: #312D28;
+  --bg-active: #F3EFE6;
+  --fg-active: #151412;
+
+  --border-hairline: #332F2A;
+  --border-strong: #4A443C;
+
+  --ink-primary: #F3EFE6;
+  --ink-secondary: #C5BDB0;
+  --ink-muted: #9E9689;
+
+  --accent-brass: #E09F3E;
+  --accent-coral: #D95D39;
+  --accent-jade: #4F9D69;
+  --accent-sky: #4A8FE7;
+  --accent-ochre: #C97B3B;
+
+  --danger: #D95D39;
+  --shadow-deck: 0 1px 0 rgba(255, 248, 232, 0.04) inset, 0 -8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 248, 232, 0.06) inset;
+  --shadow-stage: inset 0 2px 18px rgba(0, 0, 0, 0.55);
+  --grain-opacity: 0.028;
+  --backdrop-pill: rgba(30, 28, 25, 0.88);
+}
+
+[data-theme="light"] {
+  --bg-page: #F5F1E8;
+  --bg-stage: #FAF7F1;
+  --bg-deck: #EAE4D7;
+  --bg-elevated: #FDFBF7;
+  --bg-hover: #E1D9C9;
+  --bg-active: #1C1A17;
+  --fg-active: #FAF7F1;
+
+  --border-hairline: #D5CEC0;
+  --border-strong: #B8AF9E;
+
+  --ink-primary: #1C1A17;
+  --ink-secondary: #48423A;
+  --ink-muted: #6B645B;
+
+  --accent-brass: #B8791E;
+  --accent-coral: #C44A27;
+  --accent-jade: #357A4D;
+  --accent-sky: #2B6BC2;
+  --accent-ochre: #A96024;
+
+  --danger: #C44A27;
+  --shadow-deck: 0 1px 0 rgba(255, 255, 255, 0.65) inset, 0 -6px 20px rgba(28, 26, 23, 0.06);
+  --shadow-control: 0 1px 2px rgba(28, 26, 23, 0.1), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+  --shadow-stage: inset 0 2px 14px rgba(28, 26, 23, 0.07);
+  --grain-opacity: 0.022;
+  --backdrop-pill: rgba(253, 251, 247, 0.9);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Tactile micro-grain overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.studio-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  width: 100%;
+  background: var(--bg-page);
+}
+
+/* --------------------------------------------------------------------------
+   Top Studio Bar
+   -------------------------------------------------------------------------- */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--bg-deck);
+  border-bottom: 1px solid var(--border-hairline);
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--accent-brass);
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--ink-primary);
+}
+
+.scope-wrap {
+  display: flex;
+  align-items: center;
+  padding: 3px 8px;
+  background: var(--bg-stage);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+#audio-scope {
+  display: block;
+  width: 68px;
+  height: 20px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Stage Area & Interactive Canvas
+   -------------------------------------------------------------------------- */
+.stage-wrapper {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  background: var(--bg-stage);
+  box-shadow: var(--shadow-stage);
+  overflow: hidden;
+}
+
+#stage-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+#stage-canvas.cursor-erase {
+  cursor: pointer;
+}
+
+#stage-canvas.cursor-drop {
+  cursor: copy;
+}
+
+/* Floating sound unlock prompt (shown only until first user gesture) */
+.sound-unlock-banner {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--backdrop-pill);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  z-index: 15;
+  transition: opacity 0.28s ease, transform 0.28s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.sound-unlock-banner:hover {
+  border-color: var(--accent-brass);
+  transform: translateX(-50%) translateY(-1px);
+}
+
+.sound-unlock-banner.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(-8px);
+}
+
+.unlock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-brass);
+  flex-shrink: 0;
+}
+
+/* Subtle bottom-left interaction legend */
+.stage-hint {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  opacity: 0.78;
+  max-width: calc(100% - 28px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --------------------------------------------------------------------------
+   Toast Feedback
+   -------------------------------------------------------------------------- */
+.toast {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  padding: 8px 14px;
+  background: var(--bg-active);
+  color: var(--fg-active);
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 30;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Controls: Tactile Buttons, Selects & Sliders
+   -------------------------------------------------------------------------- */
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-elevated);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--shadow-control);
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
+  flex-shrink: 0;
+}
+
+.ctrl-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.ctrl-btn:active {
+  transform: translateY(1px);
+}
+
+.ctrl-btn:focus-visible,
+.ctrl-select:focus-visible,
+.bpm-slider:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.ctrl-btn.active {
+  background: var(--bg-active);
+  color: var(--fg-active);
+  border-color: var(--bg-active);
+}
+
+.ctrl-btn.accent-btn {
+  background: var(--accent-brass);
+  color: #151412;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.ctrl-btn.accent-btn:hover {
+  filter: brightness(1.07);
+}
+
+.ctrl-btn.recording {
+  background: var(--accent-coral);
+  color: #FAF7F1;
+  border-color: transparent;
+}
+
+.ctrl-btn.icon-only {
+  width: 32px;
+  padding: 0;
+}
+
+.ctrl-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.rec-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-coral);
+  flex-shrink: 0;
+}
+
+.ctrl-btn.recording .rec-dot {
+  background: #FAF7F1;
+  animation: recBlink 1s steps(2, start) infinite;
+}
+
+@keyframes recBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.ctrl-select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 32px;
+  padding: 0 26px 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-elevated);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239E9689' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow-control);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+  flex-shrink: 0;
+}
+
+.ctrl-select:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.ctrl-select option {
+  background: var(--bg-deck);
+  color: var(--ink-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Bottom Tactile Instrument Dock
+   -------------------------------------------------------------------------- */
+.instrument-dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 14px;
+  background: var(--bg-deck);
+  border-top: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-deck);
+  flex-shrink: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  z-index: 20;
+}
+
+.instrument-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.dock-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.dock-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border-hairline);
+  flex-shrink: 0;
+  margin: 0 2px;
+}
+
+.dock-label {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-right: 2px;
+  white-space: nowrap;
+}
+
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-stage);
+  border: 1px solid var(--border-hairline);
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.seg-btn:hover {
+  color: var(--ink-primary);
+  background: var(--bg-hover);
+}
+
+.seg-btn.active {
+  background: var(--bg-active);
+  color: var(--fg-active);
+}
+
+.seg-btn:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 1px;
+}
+
+.seg-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.bpm-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  box-shadow: var(--shadow-control);
+}
+
+.bpm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 56px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  cursor: pointer;
+}
+
+.bpm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent-brass);
+  border: 2px solid var(--bg-deck);
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.bpm-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent-brass);
+  border: 2px solid var(--bg-deck);
+  cursor: pointer;
+}
+
+.bpm-readout {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+  min-width: 26px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adaptations (Mobile / Narrow Viewports < 640px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1380px) {
+  .dock-group > .dock-label {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .scope-wrap {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .top-bar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .brand-title {
+    font-size: 14px;
+  }
+
+  .btn-label-mobile-hide {
+    display: none;
+  }
+
+  .ctrl-btn {
+    height: 30px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .ctrl-btn.icon-only {
+    width: 30px;
+    padding: 0;
+  }
+
+  .ctrl-select {
+    height: 30px;
+    font-size: 11px;
+    padding: 0 22px 0 8px;
+    max-width: 152px;
+  }
+
+  .instrument-dock {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .stage-hint {
+    display: none;
+  }
+
+  .sound-unlock-banner {
+    top: 10px;
+    font-size: 11px;
+    padding: 7px 12px;
+  }
+
+  .toast {
+    bottom: 10px;
+    right: 50%;
+    transform: translateX(50%) translateY(8px);
+  }
+
+  .toast.visible {
+    transform: translateX(50%) translateY(0);
+  }
+}
+
+@media (max-width: 440px) {
+  .dock-label {
+    display: none;
+  }
+
+  .seg-btn {
+    padding: 0 7px;
+  }
+
+  .brand-title {
+    display: none;
+  }
+}
